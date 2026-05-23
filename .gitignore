@@ -1,0 +1,19 @@
+# OpenSCAD compiled output formats (regenerated via script/GUI)
+*.stl
+*.3mf
+*.amf
+*.off
+*.dxf
+*.svg
+*.csg
+
+# Temporary / Autosave files
+*~
+*.bak
+*.tmp
+
+# Common IDEs / Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
