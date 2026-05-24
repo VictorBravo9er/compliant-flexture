@@ -2,13 +2,13 @@ use <parts/base_frame.scad>;
 use <parts/friction_pad.scad>;
 use <parts/flex.scad>;
 
-module compliant(length = 16, width = 10, height = 1, gutter_length=12.5, gutter_pos=1,  gutter_gap = 1, pillar_length = 01, pillar_height = 0.6, max_flex=0.6){
+module compliant(length = 16, width = 10, height = 1, gutter_length=12.5, gutter_pos=1,  gutter_gap = 1, pillar_length = 1, pillar_height = 0.6, max_flex=0.6){
     let(
         friction_pad_width = width - 2*(gutter_gap + gutter_pos),
         friction_pad_length = length/4,
         friction_pad_height = height/5,
         friction_pad_z_pos = -max_flex,
-        flex_arm_thickness = height/20
+        flex_arm_thickness = max(height/20, 0.3)
     )
     union(){
         base_frame(length, width, height, gutter_length, gutter_pos, pillar_length, pillar_height);
@@ -23,10 +23,10 @@ module compliant(length = 16, width = 10, height = 1, gutter_length=12.5, gutter
                 let(x = x_pos[i], s = shear[i]){
                     translate([x,(width-friction_pad_width)/2,z])
                     flex_arm((gutter_length-friction_pad_length)/2, friction_pad_width, flex_arm_thickness, drop_zx=friction_pad_z_pos, reverse_shear=s);
-          
+
                 }
             }
-        }        
+        }
     }
 }
 ;
